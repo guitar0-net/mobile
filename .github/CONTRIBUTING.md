@@ -4,9 +4,12 @@ SPDX-FileCopyrightText: 2026 Andrey Kotlyar <guitar0.app@gmail.com>
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-# Contributing to guitar0.net/mobile
+# Contributing to the Guitar0 mobile app
 
 Expo + React Native app for a guitar education platform. TypeScript, npm, Jest.
+
+> Start with the [organization contributing guide](https://github.com/guitar0-net/.github/blob/main/CONTRIBUTING.md): it covers issues, branches,
+> commits, pull requests, and licensing of contributions. This file covers only what is specific to this repository.
 
 ## Getting Started
 
@@ -24,46 +27,18 @@ Before opening a PR, make sure all checks pass:
 make ci
 ```
 
-## Branching
+## Branches and commits
 
-Branch names determine the PR label, which determines the release category. Use these prefixes:
+Besides the [shared branch prefixes](https://github.com/guitar0-net/.github/blob/main/CONTRIBUTING.md#branch-names), `eas/` and `native/` also get the `infrastructure` label.
 
-| Prefix                             | Label          |
-| ---------------------------------- | -------------- |
-| `feat/`                            | feature        |
-| `fix/`, `hotfix/`                  | bug            |
-| `security/`                        | security       |
-| `infra/`, `ci/`, `eas/`, `native/` | infrastructure |
-| `chore/`, `refactor/`, `docs/`     | chore          |
-
-Example: `feat/chord-diagram`, `fix/tuner-permission`.
-
-## Commits
-
-The project uses [Conventional Commits](https://www.conventionalcommits.org/), enforced by commitlint in a `commit-msg` hook:
-
-```
-type(scope): subject
-```
-
-- One line, English, imperative mood, lowercase, no trailing period.
-- The scope is the module folder: a folder under `src/features/` or `src/lib/`, `ui` for `src/components/ui/`, `router` for `src/app/`, `ci` for workflows and configs.
-- One logical change per commit.
+Commit messages follow the [shared convention](https://github.com/guitar0-net/.github/blob/main/CONTRIBUTING.md#commit-messages), checked by commitlint.
+The scope is the module folder: a folder under `src/features/` or `src/lib/`, `ui` for `src/components/ui/`,
+`router` for `src/app/`, `ci` for workflows and configs.
 
 ```
 feat(tuner): add drop d preset
 fix(lessons): keep scroll position after returning from a song
 ```
-
-## Issues
-
-Before starting significant work, open an issue to discuss the approach. For small bug fixes or typos a PR without an issue is fine.
-
-## Pull Requests
-
-- One concern per PR
-- **Edit the PR title before merging** — it appears verbatim in the GitHub Release changelog
-- We use **Squash and Merge** — the PR title becomes the single commit message on `main`
 
 ## Architecture
 

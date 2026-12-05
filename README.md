@@ -105,7 +105,7 @@ scripts/              content snapshot and Lottie build scripts
 
 ## Contributing
 
-See [CONTRIBUTING.md](./.github/CONTRIBUTING.md). Security issues: [SECURITY.md](./.github/SECURITY.md).
+See [CONTRIBUTING.md](./.github/CONTRIBUTING.md). Security issues: see the [security policy](https://github.com/guitar0-net/.github/blob/main/SECURITY.md).
 
 ## License
 
