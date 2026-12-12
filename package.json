@@ -60,7 +60,7 @@
     "lottie-react-native": "~7.3.8",
     "nativewind": "^4.2.6",
     "pitchy": "^4.1.0",
-    "posthog-react-native": "^4.70.0",
+    "posthog-react-native": "^5.0.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.86.3",
