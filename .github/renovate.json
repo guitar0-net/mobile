@@ -22,6 +22,7 @@
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 6am on Saturday"],
+    "minimumReleaseAge": null,
     "labels": ["dependencies", "npm"],
     "commitMessageAction": "refresh transitive dependencies",
     "postUpdateOptions": ["npmDedupe"]
@@ -38,7 +39,6 @@
         "jest-expo"
       ],
       "groupName": "expo-sdk",
-      "minimumReleaseAge": "1 day",
       "schedule": ["before 6am"]
     },
     {
