@@ -12,8 +12,8 @@ const config = {
     "\\.sql$": "<rootDir>/jest.transform.sql.js",
   },
   transformIgnorePatterns: [
-    // The jest-expo default plus drizzle-orm, whose migration bundle is ESM.
-    "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/(?!vector-icons)|@expo-google-fonts|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg|drizzle-orm|standard-navigation)",
+    // The jest-expo default plus drizzle-orm (ESM migration bundle) and pitchy (ESM only).
+    "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/(?!vector-icons)|@expo-google-fonts|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg|drizzle-orm|standard-navigation|pitchy)",
   ],
   moduleNameMapper: {
     "^react-native-mmkv$": "<rootDir>/__mocks__/react-native-mmkv.js",
@@ -52,7 +52,6 @@ const config = {
     "!src/features/metronome/components/sound-sheet.tsx",
     "!src/features/metronome/components/legend-dot.tsx",
     // Tuner files that wrap native modules or produce audio — no behavioral logic to test
-    "!src/features/tuner/pitch-detector.ts",
     "!src/features/tuner/sine-wave.ts",
     "!src/features/tuner/components/tuner-needle.tsx",
     "!src/features/tuner/components/string-selector.tsx",
