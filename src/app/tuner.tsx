@@ -21,11 +21,12 @@ import { StringSelector } from "@/features/tuner/components/string-selector";
 import { TunerNeedle } from "@/features/tuner/components/tuner-needle";
 import { TuningSheet } from "@/features/tuner/components/tuning-sheet";
 import {
+  type PitchResult,
   requestMicPermission,
   startPitchDetection,
 } from "@/features/tuner/pitch-detector";
 import { playTuningFork } from "@/features/tuner/sine-wave";
-import { capture } from "@/lib/analytics";
+import { capture, captureException } from "@/lib/analytics";
 import { useScreenAwake } from "@/lib/screen-awake";
 import { useColors } from "@/lib/themes";
 
@@ -50,6 +51,8 @@ export default function TunerScreen() {
   const [inForeground, setInForeground] = useState(
     AppState.currentState !== "background",
   );
+  const [micFailed, setMicFailed] = useState(false);
+  const [micAttempt, setMicAttempt] = useState(0);
   const stopForkRef = useRef<(() => void) | null>(null);
 
   const tuning = useMemo(
@@ -98,7 +101,7 @@ export default function TunerScreen() {
     // Median of 3 consecutive readings to reject single-frame frequency spikes.
     const freqWindow: number[] = [];
 
-    const stop = startPitchDetection((result) => {
+    function handlePitch(result: PitchResult | null) {
       if (result) {
         if (clearTimer) {
           clearTimeout(clearTimer);
@@ -118,14 +121,23 @@ export default function TunerScreen() {
           }, HOLD_MS);
         }
       }
+    }
+
+    const stop = startPitchDetection({
+      onPitch: handlePitch,
+      onError: (error) => {
+        setMicFailed(true);
+        captureException(error, { stage: "tuner_start" });
+      },
     });
 
     return () => {
       stop();
       if (clearTimer) clearTimeout(clearTimer);
       setDetectedFrequency(null);
+      setMicFailed(false);
     };
-  }, [permStatus, inForeground, setDetectedFrequency]);
+  }, [permStatus, inForeground, micAttempt, setDetectedFrequency]);
 
   // Tuning fork: play reference tone when a string is manually selected
   useEffect(() => {
@@ -157,6 +169,10 @@ export default function TunerScreen() {
   const cents = tuningResult?.cents ?? 0;
   const inTune = tuningResult !== null && Math.abs(cents) < 5;
   const isAuto = selectedStringIndex === null;
+
+  let idleLabel = "Играйте струну";
+  if (permStatus === "denied") idleLabel = "Нет доступа к микрофону";
+  else if (micFailed) idleLabel = "Не удалось включить микрофон";
 
   const screenOptions = useMemo(
     () => ({ title: "Тюнер", headerBackTitle: "Назад" }),
@@ -239,9 +255,7 @@ export default function TunerScreen() {
                   style={{ backgroundColor: colors.mutedFg }}
                 />
                 <Text className="font-sans-semibold text-xs uppercase tracking-widest text-muted-fg">
-                  {permStatus === "denied"
-                    ? "Нет доступа к микрофону"
-                    : "Играйте струну"}
+                  {idleLabel}
                 </Text>
               </View>
               <Text className="font-sans-semibold text-[96px] leading-none text-muted-fg">
@@ -257,6 +271,14 @@ export default function TunerScreen() {
           <View className="mb-4 items-center">
             <Button variant="outline" onPress={() => Linking.openSettings()}>
               Открыть настройки
+            </Button>
+          </View>
+        )}
+
+        {micFailed && (
+          <View className="mb-4 items-center">
+            <Button variant="outline" onPress={() => setMicAttempt((n) => n + 1)}>
+              Повторить
             </Button>
           </View>
         )}
